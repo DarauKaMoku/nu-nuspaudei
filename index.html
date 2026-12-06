@@ -1,27 +1,99 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="lt">
 <head>
-    <title>:D</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nu ką dabar? :D</title>
+
     <style>
         body {
-            background-color: white;
+            background: #f5eaff;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
-            font-family: Arial, sans-serif;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
         h1 {
-            font-size: 32px;
-            color: black;
+            font-size: 36px;
+            color: #222;
+            margin-bottom: 30px;
+        }
+
+        img {
+            width: 500px;
+            max-width: 90vw;
+            max-height: 65vh;
+            object-fit: contain;
+            border-radius: 18px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 27px;
+            }
         }
     </style>
 </head>
+
 <body>
-    <h1>Nu nuspaudei kas dabar?:d</h1>
+
+    <h1 id="message"></h1>
+
+    <img id="picture" src="" alt="Random picture">
+
+    <script>
+
+        const messages = [
+            "Nu nuspaudei kas dabar?:d",
+            "O ką dabar veiksim?",
+            "Nu kur skirtingai kažką sakyt?",
+            "Vėl tu čia??",
+            "Ko ieškai? :D",
+            "Sveikas sugrįžęs xD",
+            "Nu ir kas dabar?",
+            "Čia ne ta svetainė kurios ieškojai 💀",
+            "Atsibodo dar?",
+            "Gal užteks refreshint?",
+            "Nu gerai, dar vieną kartą.",
+            "Tu neturi ką veikt ar ką?",
+            "Oho, koks netikėtumas.",
+            "Šiandien ir vėl čia?",
+            "Nustok spaudinėt F5 😭",
+            "Nu labas dar kartą.",
+            "Ką tikėjaisi pamatyt?",
+            "Aš jau pavargau nuo tavęs xD",
+            "Ir vėl nauja diena... beveik.",
+            "Nu tai sveikinimai!"
+        ];
+
+        const pictures = [
+            "https://images.playgroundai.com/383e4276-0790-4513-8841-511899a55712.jpeg?c=1",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAOwGbSqkeZ8CexCDj8FC3iiMvfP99itH7-6bYgMrMf1k4JGKOkZndkB37&s=10",
+            "https://i.redd.it/ya8qikz9kn0f1.png",
+            "https://i.pinimg.com/564x/98/2d/4b/982d4b383ed2cd2a6a965f3c00e95f90.jpg"
+        ];
+
+        // Pick a random message
+        const randomMessage =
+            messages[Math.floor(Math.random() * messages.length)];
+
+        // Pick a random picture
+        const randomPicture =
+            pictures[Math.floor(Math.random() * pictures.length)];
+
+        document.getElementById("message").textContent = randomMessage;
+
+        document.getElementById("picture").src = randomPicture;
+
+    </script>
+
 </body>
 </html>
-
