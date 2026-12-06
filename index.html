@@ -2,98 +2,112 @@
 <!DOCTYPE html>
 <html lang="lt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nu ką dabar? :D</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            background: #f5eaff;
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            text-align: center;
-            padding: 20px;
-            box-sizing: border-box;
-        }
+<title>Nu nuspaudei :D</title>
 
-        h1 {
-            font-size: 36px;
-            color: #222;
-            margin-bottom: 30px;
-        }
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 20px;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #e8d5ff, #fce1f0, #dce8ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+    }
 
-        img {
-            width: 500px;
-            max-width: 90vw;
-            max-height: 65vh;
-            object-fit: contain;
-            border-radius: 18px;
-        }
+    h1 {
+        font-size: clamp(26px, 5vw, 42px);
+        color: #7042a0;
+        margin-bottom: 30px;
+        animation: appear 0.5s ease;
+    }
 
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 27px;
-            }
+    img {
+        width: 520px;
+        max-width: 90vw;
+        max-height: 65vh;
+        object-fit: contain;
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        animation: appear 0.5s ease;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
         }
-    </style>
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
 </head>
 
 <body>
 
-    <h1 id="message"></h1>
+<h1 id="message"></h1>
 
-    <img id="picture" src="" alt="Random picture">
+<img id="picture" src="" alt="Random picture">
 
-    <script>
+<script>
 
-        const messages = [
-            "Nu nuspaudei kas dabar?:d",
-            "O ką dabar veiksim?",
-            "Nu kur skirtingai kažką sakyt?",
-            "Vėl tu čia??",
-            "Ko ieškai? :D",
-            "Sveikas sugrįžęs xD",
-            "Nu ir kas dabar?",
-            "Čia ne ta svetainė kurios ieškojai 💀",
-            "Atsibodo dar?",
-            "Gal užteks refreshint?",
-            "Nu gerai, dar vieną kartą.",
-            "Tu neturi ką veikt ar ką?",
-            "Oho, koks netikėtumas.",
-            "Šiandien ir vėl čia?",
-            "Nustok spaudinėt F5 😭",
-            "Nu labas dar kartą.",
-            "Ką tikėjaisi pamatyt?",
-            "Aš jau pavargau nuo tavęs xD",
-            "Ir vėl nauja diena... beveik.",
-            "Nu tai sveikinimai!"
-        ];
+// RANDOM MESSAGES
 
-        const pictures = [
-            "https://images.playgroundai.com/383e4276-0790-4513-8841-511899a55712.jpeg?c=1",
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAOwGbSqkeZ8CexCDj8FC3iiMvfP99itH7-6bYgMrMf1k4JGKOkZndkB37&s=10",
-            "https://i.redd.it/ya8qikz9kn0f1.png",
-            "https://i.pinimg.com/564x/98/2d/4b/982d4b383ed2cd2a6a965f3c00e95f90.jpg"
-        ];
+const messages = [
+    "Nu nuspaudei kas dabar?:d",
+    "O VĖL TU??? 😭",
+    "Nu kur skirtingai kažką sakyt?",
+    "Ką tu čia veiki?",
+    "Sveikas sugrįžęs xD",
+    "Nustok spaudinėt F5 💀",
+    "Čia ne ta svetainė kurios ieškojai",
+    "Nu ir kas dabar?",
+    "Atsibodo dar?",
+    "Gal užteks refreshint?",
+    "Tu tikrai neturi ką veikt xD",
+    "Oho, koks netikėtumas.",
+    "Vėl čia??",
+    "Ką tikėjaisi pamatyt?",
+    "Aš jau pavargau nuo tavęs",
+    "Nu gerai, dar vieną kartą.",
+    "Sveikinimai, nieko nelaimėjai.",
+    "Prašom išeiti. Ačiū.",
+    "Dar gyvas?",
+    "Kodėl tu toks?"
+];
 
-        // Pick a random message
-        const randomMessage =
-            messages[Math.floor(Math.random() * messages.length)];
 
-        // Pick a random picture
-        const randomPicture =
-            pictures[Math.floor(Math.random() * pictures.length)];
 
-        document.getElementById("message").textContent = randomMessage;
+const pictures = [
+    "YOUR-IMAGE-LINK-1",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfn0MxqTgWftTE94YLoOt_w9BcV7alN7hrB2e8QvK6VYNNx69w69d5XwVp&s=10",
+    "https://i.pinimg.com/564x/98/2d/4b/982d4b383ed2cd2a6a965f3c00e95f90.jpg",
+    "https://i.redd.it/ya8qikz9kn0f1.png"
+];
 
-        document.getElementById("picture").src = randomPicture;
 
-    </script>
+
+const randomMessage =
+    messages[Math.floor(Math.random() * messages.length)];
+
+const randomPicture =
+    pictures[Math.floor(Math.random() * pictures.length)];
+
+
+document.getElementById("message").textContent = randomMessage;
+
+document.getElementById("picture").src = randomPicture;
+
+</script>
 
 </body>
 </html>
